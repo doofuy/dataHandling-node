@@ -3,13 +3,13 @@ const fs = require('fs');
 const filePath = "./tasks.json" // this is a sample file it does not exsit yet, we want to do everything inside this json file...
 
 
-// 5) mechanism to load the task...
-// first functionality we are going to learn is how are we going to read a file, reading a file is equally difficult as making a web request
+// 5) mechanism to load the task... READ
+// first functionality we are going to learn is how are we going to read a file, reading a file is equally difficult as making a web request so we will use try catch...
 const loadTasks = ()=>{
     try {
-       const dataBuffer = fs.readFileSync(filePath); // now this returns a data Buffer since we are reading from a file, data Buffer is an object which we have to convert into a string so that we can further read it...
+       const dataBuffer = fs.readFileSync(filePath); // now this returns a data Buffer since we are reading from a file, data Buffer(raw bytes) is an object which we have to convert into a string so that we can further read it...
 
-       const dataJSON = dataBuffer.toString(); // this is data JSON it is different from regular JSON...
+       const dataJSON = dataBuffer.toString(); // converts raw bytes --> readable text, required before JSON parsing. This data JSON it is different from regular JSON...
 
        return JSON.parse(dataJSON);
 
@@ -19,11 +19,11 @@ const loadTasks = ()=>{
 }
 
 
-// 6) this is to update the tasks.json file...
+// 6) this is to update the tasks.json file...WRITE
 const saveTasks = (tasks)=>{
   const dataJSON = JSON.stringify(tasks); // first of all we will convert the object/array to JSON in order to save the file
 
-  fs.writeFileSync(filePath, dataJSON);
+  fs.writeFileSync(filePath, dataJSON); // to save the updated json file in the path!
 } 
 
 // 4) creating a method for addTask()... arrow function
